@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=QR Scanner
+Name[ja]=QRコードスキャナー
+Comment=Scan QR codes using the webcam
+Comment[ja]=カメラでQRコードを読み取る
+Exec=wezterm start -- sh -c 'mpv --profile=low-latency --untimed --demuxer-lavf-o=input_format=mjpeg av://v4l2:/dev/video0 --title="QR Scanner Preview" & MPV_PID=$!; echo "位置を合わせたらEnterでスキャン開始"; read _; kill $MPV_PID 2>/dev/null; sleep 1; zbarcam --nodisplay -1 /dev/video0; echo; echo "[Enterで閉じる]"; read _'
+Icon=camera-web
+Terminal=false
+Type=Application
+Categories=Video;Utility;

@@ -98,5 +98,22 @@ config.keys = require("keybind").keys
 config.key_tables = require("keybind").key_tables
 config.leader = { key = "q", mods = "CTRL", timeout_milliseconds = 2000 }
 
+----------------------------------------------------
+-- mouse
+----------------------------------------------------
+-- マウスホイール1ノッチあたりのスクロール行数を減らす(デフォルトはOSのホイールデルタ依存)
+config.mouse_bindings = {
+  {
+    event = { Down = { streak = 1, button = { WheelUp = 1 } } },
+    mods = "NONE",
+    action = wezterm.action.ScrollByLine(-3),
+  },
+  {
+    event = { Down = { streak = 1, button = { WheelDown = 1 } } },
+    mods = "NONE",
+    action = wezterm.action.ScrollByLine(3),
+  },
+}
+
 return config
 
