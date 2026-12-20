@@ -1,5 +1,5 @@
 [[mgr.prepend_keymap]]
 on = "e"
-run = "open --opener edit"
+run = "open"
 desc = "Open in nvim"
 
